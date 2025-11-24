@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>الدليل القانوني — الصفحة الرئيسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <!-- Top Nav / persistent -->
+  <header class="topbar">
+    <button class="back-btn" aria-label="Go back" onclick="goBack()" title="العودة">
+      <svg class="icon"><use href="#icon-arrow-left"/></svg>
+    </button>
+
+    <div class="brand">
+      <img src="../icon.png" alt="شعار الموقع" class="logo-icon">
+      <h1 class="site-title">الدليل القانوني</h1>
+    </div>
+
+    <!-- Main Menu -->
+    <nav class="main-menu">
+      <ul>
+        <li><a href="index.html" class="menu-link active" data-i18n="home">الصفحة الرئيسية</a></li>
+        <li><a href="search.html" class="menu-link" data-i18n="search_lawyer">البحث عن محامية</a></li>
+        <li><a href="guide.html" class="menu-link" data-i18n="legal_guide">الدليل القانوني</a></li>
+        <li><a href="chat.html" class="menu-link" data-i18n="chats">المحادثات</a></li>
+        <li><a href="settings.html" class="menu-link" data-i18n="settings">الإعدادات</a></li>
+      </ul>
+    </nav>
+
+    <!-- Profile + Language -->
+    <nav class="main-nav">
+      <button class="lang-toggle" id="langToggle" onclick="toggleLang()">EN</button>
+      <div class="profile-dropdown" id="profileDropdown">
+        <button class="avatar-btn" onclick="toggleDropdown()">ع</button>
+        <div class="dropdown-panel" id="dropdownPanel">
+          <a href="profile.html" class="drop-link">الملف الشخصي</a>
+          <a href="settings.html" class="drop-link">الإعدادات</a>
+          <button class="drop-link danger" onclick="logout()">تسجيل خروج</button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-left">
+        <h2 class="hero-title">دليلك القانوني السهل والسريع</h2>
+        <p class="hero-desc">
+          إبحث عن محامية مناسبة، تصفح موضوعات قانونية مُبسطة، وتواصل بأمان — جميع الأدوات في مكان واحد.
+        </p>
+
+        <!-- Removed login/signup buttons for logged-in users -->
+        <div class="search-card">
+          <input id="quickSearch" class="search-input" placeholder="ابحث عن محامية أو مجال (مثلاً: أحوال شخصية)" />
+          <button class="btn" onclick="goToSearch()">بحث</button>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- Stylized illustration (optional SVG or image) -->
+        <img src="../hero-illustration.png" alt="صورة توضيحية" class="illustration-card">
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+      <article class="feature">
+        <img src="../search.png" alt="بحث" class="icon feature-icon">
+        <h3>البحث المتقدم عن محاميات</h3>
+        <p>فلترة حسب التخصص، المحافظة، سنوات الخبرة والأسعار.</p>
+      </article>
+
+      <article class="feature">
+        <img src="../guide.png" alt="دليل" class="icon feature-icon">
+        <h3>الدليل القانوني المبسط</h3>
+        <p>مواضيع قانونية مُقسَّمة مع أمثلة بسيطة وخطوات عملية.</p>
+      </article>
+
+      <article class="feature">
+        <img src="../msg.webp" alt="محادثات" class="icon feature-icon">
+        <h3>محادثات آمنة</h3>
+        <p>واجهة محادثة جاهزة للتكامل عبر Socket.io لاحقاً.</p>
+      </article>
+    </section>
+
+    <!-- Popular lawyers preview -->
+    <section class="preview">
+      <div class="section-head">
+        <h3>محاميات متميزات</h3>
+        <a class="view-all" href="search.html">عرض الكل</a>
+      </div>
+
+      <div class="card-grid">
+        <article class="lawyer-card">
+          <img class="lawyer-photo" src="../girl.png" alt="صورة المحامية">
+          <div class="card-body">
+            <h4 class="lawyer-name">د. سارة محمود</h4>
+            <p class="lawyer-spec">أحوال شخصية — الطلاق والوصايا</p>
+            <div class="rating">4.8 ★</div>
+            <p class="card-bio">محامية بخبرة 8 سنوات متخصصة في قضايا الأسرة والوصايا.</p>
+            <div class="card-actions">
+              <a href="profile.html" class="btn small">عرض الملف</a>
+              <button class="btn ghost small" onclick="startChatDemo()">بدء المحادثة</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="lawyer-card">
+          <img class="lawyer-photo" src="../girl.png" alt="صورة المحامية">
+          <div class="card-body">
+            <h4 class="lawyer-name">م. ندى إبراهيم</h4>
+            <p class="lawyer-spec">عقود وتجارية</p>
+            <div class="rating">4.7 ★</div>
+            <p class="card-bio">مستشارة عقود تجارية مع خبرة دولية.</p>
+            <div class="card-actions">
+              <a href="profile.html" class="btn small">عرض الملف</a>
+              <button class="btn ghost small" onclick="startChatDemo()">بدء المحادثة</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating chatbot icon -->
+  <button class="chatbot-btn" aria-label="Chatbot" onclick="openChat()" title="مساعد الذكاء الاصطناعي">
+    <img src="../bot.png" alt="Chatbot" class="chatbot-icon">
+  </button>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div>© <span id="year"></span> الدليل القانوني</div>
+    <div class="footer-links">
+      <a href="guide.html">الدليل القانوني</a>
+      <a href="settings.html">الإعدادات</a>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

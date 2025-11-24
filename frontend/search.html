@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>البحث عن محامية — الدليل القانوني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+  <!-- Top Nav / persistent -->
+  <header class="topbar">
+    <button class="back-btn" aria-label="Go back" onclick="goBack()" title="العودة">
+      <!-- Back arrow -->
+      <svg class="icon"><use href="#icon-arrow-left"/></svg>
+    </button>
+
+    <div class="brand">
+    <img src="../icon.png" alt="شعار الموقع" class="logo-icon">
+<h1 class="site-title">الدليل القانوني</h1>
+  </header>
+
+  <main class="container">
+    <section class="search-panel">
+      <div class="filters">
+        <label>المجال</label>
+        <select id="filterSpec">
+          <option value="">الكل</option>
+          <option value="family">أحوال شخصية</option>
+          <option value="contracts">عقود</option>
+          <option value="criminal">جنائي</option>
+        </select>
+
+        <label>المحافظة</label>
+        <input id="filterCity" placeholder="مثلاً: القاهرة" />
+
+        <label>سنوات الخبرة</label>
+        <select id="filterExp">
+          <option value="">الكل</option>
+          <option value="1">1+</option>
+          <option value="3">3+</option>
+          <option value="5">5+</option>
+        </select>
+
+        <label>الميزانية (اختياري)</label>
+        <input id="filterPrice" placeholder="سعر تقديري / جلسة" />
+
+        <button class="btn btn-primary" onclick="applyFilters()">تطبيق الفلاتر</button>
+      </div>
+
+      <div class="results">
+        <div class="section-head">
+          <h3 id="resultsTitle">نتائج البحث</h3>
+          <div class="results-meta">عرض <span id="resultsCount">2</span> محاميات</div>
+        </div>
+
+        <div id="resultsGrid" class="card-grid">
+          <!-- JS will populate lawyer cards here. For now show placeholders -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+ <!-- Floating chatbot icon -->
+  <button class="chatbot-btn" aria-label="Chatbot" onclick="openChat()" title="مساعد الذكاء الاصطناعي">
+    <img src="../bot.png" alt="Chatbot" class="chatbot-icon">
+</button>
+ 
+  <script src="../script.js"></script>
+</body>
+</html>

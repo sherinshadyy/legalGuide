@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>إنشاء حساب — الدليل القانوني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+   <header class="topbar">
+    <button class="back-btn" aria-label="Go back" onclick="goBack()" title="العودة">
+      <!-- Back arrow -->
+      <svg class="icon"><use href="#icon-arrow-left"/></svg>
+    </button>
+
+    <div class="brand">
+    <img src="../icon.png" alt="شعار الموقع" class="logo-icon">
+<h1 class="site-title">الدليل القانوني</h1>
+  </header>
+
+  <main class="container auth-page">
+    <div class="auth-card wide">
+      <h2>إنشاء حساب جديد</h2>
+
+      <div class="role-switch">
+        <button class="role-btn active" id="roleClient" onclick="selectRole('client')">
+     عميل</button>
+        <button class="role-btn" id="roleLawyer" onclick="selectRole('lawyer')">محامي</button>
+      </div>
+
+<form id="signupForm" onsubmit="event.preventDefault(); submitSignup()">
+  <!-- Client fields (by default visible) -->
+  <div id="clientFields">
+    <label>الاسم الكامل</label>
+    <input type="text" id="clientName" placeholder="الاسم الكامل" required>
+
+    <label>الهاتف</label>
+    <input type="tel" id="clientPhone" placeholder="010..." required>
+
+    <label>المدينة</label>
+    <input type="text" id="clientCity" placeholder="محافظة أو مدينة" required>
+  </div>
+
+  <!-- Lawyer fields -->
+  <div id="lawyerFields" style="display:none;">
+    <label>الاسم الكامل</label>
+    <input type="text" id="lawyerName" placeholder="الاسم بالكامل" required>
+
+    <label>التخصص</label>
+    <input type="text" id="lawyerSpec" placeholder="مثلاً: أحوال شخصية، عقود" required>
+
+    <label>سنوات الخبرة</label>
+    <input type="number" id="lawyerExp" min="0" placeholder="مثلاً: 5">
+
+    <label>المحافظة</label>
+    <input type="text" id="lawyerCity">
+
+    <label>رفع الشهادات</label>
+    <input type="file" id="lawyerCerts" multiple accept=".pdf,.jpg,.png">
+
+    <label>نبذة قصيرة</label>
+    <textarea id="lawyerBio" rows="4" placeholder="نبذة قصيرة عن الخبرة والخدمات"></textarea>
+  </div>
+
+  <label>بريد إلكتروني</label>
+  <input type="email" id="signupEmail" required>
+
+  <label>كلمة المرور</label>
+  <input type="password" id="signupPassword" required>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="button" onclick="submitSignup()">إنشاء الحساب</button>
+    <a href="login.html" class="btn btn-ghost">لدي حساب بالفعل</a>
+  </div>
+</form>
+
+
+
+  <script src="../js/script.js"></script>
+</body>
+</html>

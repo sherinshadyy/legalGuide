@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>تسجيل الدخول — الدليل القانوني</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+  <div class="bg-pattern"></div>
+
+ <header class="topbar">
+    <button class="back-btn" aria-label="Go back" onclick="goBack()" title="العودة">
+      <!-- Back arrow -->
+      <svg class="icon"><use href="#icon-arrow-left"/></svg>
+    </button>
+
+    <div class="brand">
+    <img src="../icon.png" alt="شعار الموقع" class="logo-icon">
+<h1 class="site-title">الدليل القانوني</h1>
+  </header>
+
+  <main class="auth-page container">
+    <div class="auth-card">
+      <h2>تسجيل الدخول</h2>
+  <div class="toggle-lang-line">
+  <div class="lang-toggle-btns">
+    <button id="arabicBtn" class="lang-btn active" onclick="setLang('ar')">ع</button>
+    <button id="englishBtn" class="lang-btn" onclick="setLang('en')">EN</button>
+  </div>
+</div>
+
+
+
+      <form id="loginForm" onsubmit="event.preventDefault(); submitLogin()">
+        <label>البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" required placeholder="name@example.com">
+
+        <label>كلمة المرور</label>
+        <div class="password-row">
+          <input type="password" id="loginPassword" required placeholder="••••••••">
+          <button type="button" class="icon-btn" onclick="togglePassword('loginPassword')" aria-label="show/hide">
+            👁️
+          </button>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+          <a href="signup.html" class="btn btn-ghost">إنشاء حساب جديد</a>
+        </div>
+      </form>
+
+      <div class="small-note">سيتم استخدام واجهة التحقق لاحقاً (OAuth / OTP) — placeholder.</div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div>© <span id="year2"></span> الدليل القانوني</div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
